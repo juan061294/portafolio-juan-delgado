@@ -1,0 +1,17 @@
+
+[nixpacks]
+  phpfpm = "8.2"
+
+[phases.setup]
+  cmds = ["composer install --no-dev --optimize-autoloader"]
+
+[phases.build]
+  cmds = [
+    "php artisan key:generate",
+    "php artisan config:cache",
+    "php artisan route:cache"
+  ]
+
+[phases.deploy]
+  start = "php artisan serve --host=0.0.0.0 --port=$PORT"
+
