@@ -1,0 +1,26 @@
+# Crear archivo .gitignore
+@"
+/node_modules
+/vendor
+/.env
+/storage
+/public/hot
+/public/storage
+/.idea
+/.vscode
+*.log
+*.sqlite
+.DS_Store
+Thumbs.db
+npm-debug.log
+yarn-error.log
+composer.lock
+package-lock.json
+/bootstrap/cache/
+/storage/*.key
+.env.backup
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+.env
+"@ | Out-File -FilePath ".gitignore" -Encoding UTF8

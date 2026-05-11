@@ -1,0 +1,18 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-cfba8a9a.css",
+    "src": "resources/js/app.css"
+  },
+  "resources/js/app.css": {
+    "file": "assets/app-cfba8a9a.css",
+    "src": "resources/js/app.css"
+  },
+  "resources/js/app.js": {
+    "css": [
+      "assets/app-cfba8a9a.css"
+    ],
+    "file": "assets/app-c8c0b7f6.js",
+    "isEntry": true,
+    "src": "resources/js/app.js"
+  }
+}
