@@ -1,12 +1,17 @@
-
 [nixpacks]
   phpfpm = "8.2"
 
 [phases.setup]
-  cmds = ["composer install --no-dev --optimize-autoloader"]
+  cmds = [
+    "composer install --no-dev --optimize-autoloader"
+  ]
 
 [phases.build]
   cmds = [
+    "mkdir -p bootstrap/cache",
+    "mkdir -p storage/framework/views storage/framework/cache storage/framework/sessions storage/logs",
+    "chmod -R 777 bootstrap/cache",
+    "chmod -R 777 storage",
     "php artisan key:generate",
     "php artisan config:cache",
     "php artisan route:cache"
@@ -14,4 +19,3 @@
 
 [phases.deploy]
   start = "php artisan serve --host=0.0.0.0 --port=$PORT"
-
